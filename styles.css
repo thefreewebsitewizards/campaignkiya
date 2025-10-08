@@ -1,0 +1,129 @@
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@300;400;600;700&display=swap');
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #000000;
+    color: white;
+    overflow-x: hidden;
+}
+
+h1, h2, h3, h4 {
+    font-family: 'Anton', sans-serif;
+    letter-spacing: 1px;
+}
+
+.neon-text {
+    text-shadow: 0 0 10px #ff2ec6, 0 0 20px #ff2ec6, 0 0 30px #ff2ec6;
+}
+
+.glow-hover:hover {
+    box-shadow: 0 0 15px #ff2ec6;
+}
+
+.electric-hover:hover {
+    box-shadow: 0 0 15px #00ff99;
+}
+
+.fade-in {
+    opacity: 0;
+    transition: opacity 1s ease;
+    animation: fadeIn 1.5s ease-in;
+}
+
+.fade-in.visible {
+    opacity: 1;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.pulse {
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -30px;
+    top: 0;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: #ff2ec6;
+    border: 3px solid #000;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: -25px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: rgba(255,46,198,0.3);
+}
+
+/* Timeline Styles - Updated for full-width horizontal layout */
+.timeline {
+    position: relative;
+    width: 100%;
+}
+
+.timeline .space-y-4 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1rem;
+}
+
+.timeline-item {
+    background: rgba(31, 41, 55, 0.8);
+    border: 1px solid rgba(236, 72, 153, 0.3);
+    border-radius: 8px;
+    padding: 1rem;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.timeline-item:hover {
+    border-color: rgba(236, 72, 153, 0.8);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(236, 72, 153, 0.2);
+}
+
+.timeline-item h3 {
+    color: #ec4899;
+    font-size: 1.25rem;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+}
+
+.timeline-item p {
+    color: #ffffff;
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+/* Disable old timeline styles */
+.timeline-container {
+    display: block !important;
+    grid-template-columns: none !important;
+    gap: 0 !important;
+    position: static !important;
+    width: auto !important;
+}
+
+.timeline-item::before {
+    display: none !important;
+}
+
+.timeline::before {
+    display: none !important;
+}

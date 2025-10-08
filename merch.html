@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BABY K Merch | Limited Edition Drops</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.net.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@300;400;600;700&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #000000;
+            color: white;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Anton', sans-serif;
+            letter-spacing: 1px;
+        }
+        
+        .neon-text {
+            text-shadow: 0 0 10px #ff2ec6, 0 0 20px #ff2ec6, 0 0 30px #ff2ec6;
+        }
+        
+        .glow-hover:hover {
+            box-shadow: 0 0 15px #ff2ec6;
+        }
+        
+        .electric-hover:hover {
+            box-shadow: 0 0 15px #00ff99;
+        }
+        
+        .fade-in {
+            animation: fadeIn 1.5s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .merch-item {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .merch-item:hover {
+            transform: translateY(-5px);
+        }
+        
+        .limited-badge {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.05); opacity: 0.8; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+<body class="relative">
+    <!-- Vanta.js Background -->
+    <div id="vanta-bg" class="fixed top-0 left-0 w-full h-full z-0 opacity-20" style="pointer-events: none;"></div>
+    
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-black bg-opacity-80 border-b border-pink-500 border-opacity-30 backdrop-blur-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <a href="index.html" class="text-white neon-text text-2xl font-bold hover:text-pink-400 transition duration-300">BABY K</a>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="text-white hover:text-pink-400 transition duration-300">Home</a>
+                    <a href="merch.html" class="text-pink-400 font-bold">Merch</a>
+                    <a href="bookings.html" class="text-white hover:text-pink-400 transition duration-300">Bookings</a>
+                    <a href="bio.html" class="text-white hover:text-pink-400 transition duration-300">Bio</a>
+                    <div class="flex space-x-4">
+                        <a href="https://www.instagram.com/campaignkiya/" class="text-white hover:text-pink-400 transition duration-300"><i data-feather="instagram"></i></a>
+                        <a href="https://www.youtube.com/@bbobabyk" class="text-white hover:text-pink-400 transition duration-300"><i data-feather="youtube"></i></a>
+                    </div>
+                </div>
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-button" class="text-white">
+                        <i data-feather="menu"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="md:hidden hidden bg-black bg-opacity-90 border-t border-pink-500 border-opacity-30">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="index.html" class="block px-3 py-2 text-white hover:bg-pink-900 hover:bg-opacity-30 rounded-md">Home</a>
+                <a href="merch.html" class="block px-3 py-2 text-pink-400 font-bold hover:bg-pink-900 hover:bg-opacity-30 rounded-md">Merch</a>
+                <a href="bookings.html" class="block px-3 py-2 text-white hover:bg-pink-900 hover:bg-opacity-30 rounded-md">Bookings</a>
+                <a href="bio.html" class="block px-3 py-2 text-white hover:bg-pink-900 hover:bg-opacity-30 rounded-md">Bio</a>
+                <div class="flex px-3 py-2 space-x-4">
+                    <a href="https://www.instagram.com/campaignkiya/" class="text-white"><i data-feather="instagram"></i></a>
+                    <a href="https://www.youtube.com/@bbobabyk" class="text-white"><i data-feather="youtube"></i></a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative pt-32 pb-20 px-4 sm:px-6 lg:px-8 overflow-hidden">
+        <div class="max-w-7xl mx-auto text-center">
+            <h1 class="text-5xl md:text-7xl font-bold neon-text mb-6">LIMITED EDITION DROPS</h1>
+            <p class="text-xl text-gray-300 max-w-3xl mx-auto">Exclusive merchandise designed by Baby K. Each piece is a statement - wear the vision.</p>
+        </div>
+    </section>
+
+    <!-- Featured Drop -->
+    <section class="py-12 px-4 sm:px-6 lg:px-8 relative">
+        <div class="max-w-7xl mx-auto bg-gradient-to-r from-pink-900 to-black rounded-xl overflow-hidden border border-pink-500 border-opacity-30">
+            <div class="grid grid-cols-1 lg:grid-cols-2">
+                <div class="p-8 lg:p-12 flex flex-col justify-center">
+                    <div class="inline-block bg-pink-500 text-black text-xs font-bold px-3 py-1 rounded-full mb-4">NEW RELEASE</div>
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4">Baby K Red</h2>
+                    <p class="text-gray-300 mb-6">Premium Quality • Limited Edition</p>
+                    <div class="flex items-center space-x-4 mb-6">
+                        <span class="text-2xl font-bold">$49.99</span>
+                        <span class="text-gray-400 line-through">$69.99</span>
+                        <span class="bg-green-500 text-black text-xs font-bold px-2 py-1 rounded">28% OFF</span>
+                    </div>
+                    <div class="flex flex-col sm:flex-row space-y-3 sm:space-y-0 sm:space-x-4">
+                        <button class="bg-pink-500 hover:bg-pink-600 text-white font-bold py-3 px-8 rounded-full glow-hover transition duration-300 flex items-center justify-center">
+                            <i data-feather="shopping-bag" class="mr-2"></i> Shop Now
+                        </button>
+                        <button class="bg-transparent border-2 border-white text-white hover:bg-white hover:text-black font-bold py-3 px-8 rounded-full transition duration-300 flex items-center justify-center">
+                            <i data-feather="eye" class="mr-2"></i> View Lookbook
+                        </button>
+                    </div>
+                </div>
+                <div class="relative min-h-80 lg:min-h-96">
+                    <img src="assets/shirt1.JPG" alt="Featured Collection" class="absolute inset-0 w-full h-full object-cover">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Merch Grid -->
+    <section class="py-16 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex justify-between items-center mb-8">
+                <h2 class="text-3xl font-bold">All Merchandise</h2>
+                <div class="flex space-x-4">
+                    <select class="bg-gray-800 border border-gray-700 text-white rounded-md px-3 py-2 focus:border-pink-500 focus:ring-pink-500">
+                        <option>Sort by</option>
+                        <option>Newest</option>
+                        <option>Price: Low to High</option>
+                        <option>Price: High to Low</option>
+                        <option>Best Sellers</option>
+                    </select>
+                    <button class="bg-gray-800 border border-gray-700 text-white rounded-md px-3 py-2 hover:bg-gray-700 transition duration-300 flex items-center">
+                        <i data-feather="filter" class="mr-2"></i> Filter
+                    </button>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+                <!-- Merch Item 1 -->
+                <div class="merch-item bg-gray-900 rounded-lg overflow-hidden border border-gray-800 hover:border-pink-500 transition duration-300">
+                    <div class="aspect-w-1 aspect-h-1 w-full overflow-hidden bg-gray-800">
+                        <img src="assets/shirt1.JPG" alt="Baby K Red" class="w-full h-full object-cover hover:scale-105 transition duration-300">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="text-xl font-bold text-white mb-1">Baby K Red</h3>
+                        <p class="text-gray-400 text-sm mb-2">Premium Quality • Limited Edition</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-white font-bold">$49.99</span>
+                            <button class="text-pink-400 hover:text-pink-300 transition duration-300">
+                                <i data-feather="heart"></i>
+                            </button>
+                        </div>
+                        <button class="mt-3 w-full bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 text-white py-3 px-6 rounded-lg font-semibold shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300 ease-in-out">
+                            🛒 Add to Cart
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Merch Item 2 -->
+                <div class="merch-item bg-gray-900 rounded-lg overflow-hidden border border-gray-800 hover:border-pink-500 transition duration-300">
+                    <div class="aspect-w-1 aspect-h-1 w-full overflow-hidden bg-gray-800">
+                        <img src="assets/shirt2.JPG" alt="Baby K Black" class="w-full h-full object-cover hover:scale-105 transition duration-300">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="text-xl font-bold text-white mb-1">Baby K Black</h3>
+                        <p class="text-gray-400 text-sm mb-2">Premium Quality • Limited Edition</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-white font-bold">$49.99</span>
+                            <button class="text-pink-400 hover:text-pink-300 transition duration-300">
+                                <i data-feather="heart"></i>
+                            </button>
+                        </div>
+                        <button class="mt-3 w-full bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 text-white py-3 px-6 rounded-lg font-semibold shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300 ease-in-out">
+                            🛒 Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-12 text-center">
+                <button class="bg-transparent border-2 border-pink-500 text-pink-500 hover:bg-pink-500 hover:text-white font-bold py-3 px-8 rounded-full glow-hover transition duration-300">
+                    Load More
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Size Guide -->
+    <section class="py-16 px-4 sm:px-6 lg:px-8 bg-gray-900 rounded-xl my-12 max-w-7xl mx-auto">
+        <div class="text-center mb-8">
+            <h2 class="text-3xl font-bold mb-2">SIZE GUIDE</h2>
+            <p class="text-gray-400 max-w-2xl mx-auto">Find your perfect fit with our detailed size chart. When in doubt, size up for an oversized look or down for a fitted style.</p>
+        </div>
+        
+        <div class="overflow-x-auto">
+            <table class="w-full text-left">
+                <thead class="border-b border-gray-700">
+                    <tr>
+                        <th class="pb-3 pr-6 font-semibold text-pink-400">Size</th>
+                        <th class="pb-3 pr-6 font-semibold">Chest (in)</th>
+                        <th class="pb-3 pr-6 font-semibold">Waist (in)</th>
+                        <th class="pb-3 pr-6 font-semibold">Hip (in)</th>
+                        <th class="pb-3 pr-6 font-semibold">Length (in)</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-800">
+                    <tr>
+                        <td class="py-3 pr-6 font-medium">XS</td>
+                        <td class="py-3 pr-6">32-34</td>
+                        <td class="py-3 pr-6">25-27</td>
+                        <td class="py-3 pr-6">35-37</td>
+                        <td class="py-3 pr-6">24</td>
+                    </tr>
+                    <tr>
+                        <td class="py-3 pr-6 font-medium">S</td>
+                        <td class="py-3 pr-6">35-37</td>
+                        <td class="py-3 pr-6">28-30</td>
+                        <td class="py-3 pr-6">38-40</td>
+                        <td class="py-3 pr-6">25</td>
+                    </tr>
+                    <tr>
+                        <td class="py-3 pr-6 font-medium">M</td>
+                        <td class="py-3 pr-6">38-40</td>
+                        <td class="py-3 pr-6">31-33</td>
+                        <td class="py-3 pr-6">41-43</td>
+                        <td class="py-3 pr-6">26</td>
+                    </tr>
+                    <tr>
+                        <td class="py-3 pr-6 font-medium">L</td>
+                        <td class="py-3 pr-6">41-43</td>
+                        <td class="py-3 pr-6">34-36</td>
+                        <td class="py-3 pr-6">44-46</td>
+                        <td class="py-3 pr-6">27</td>
+                    </tr>
+                    <tr>
+                        <td class="py-3 pr-6 font-medium">XL</td>
+                        <td class="py-3 pr-6">44-46</td>
+                        <td class="py-3 pr-6">37-39</td>
+                        <td class="py-3 pr-6">47-49</td>
+                        <td class="py-3 pr-6">28</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black border-t border-pink-500 border-opacity-30 py-4 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex items-center justify-between">
+                <!-- Brand Name -->
+                <div class="flex items-center">
+                    <h2 class="text-xl font-bold text-white neon-text">BABY K</h2>
+                    <p class="ml-2 text-sm text-pink-400">Artist. Model. Entrepreneur.</p>
+                </div>
+                
+                <!-- Navigation Menu -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="text-gray-300 hover:text-pink-400 transition duration-300">Home</a>
+                    <span class="text-gray-500">|</span>
+                    <a href="merch.html" class="text-gray-300 hover:text-pink-400 transition duration-300">Merch</a>
+                    <span class="text-gray-500">|</span>
+                    <a href="bookings.html" class="text-gray-300 hover:text-pink-400 transition duration-300">Booking</a>
+                    <span class="text-gray-500">|</span>
+                    <a href="bio.html" class="text-gray-300 hover:text-pink-400 transition duration-300">Bio</a>
+                </nav>
+                
+                <!-- Social Media Icons -->
+                <div class="flex items-center space-x-4">
+                    <a href="https://www.youtube.com/@bbobabyk" target="_blank" class="text-gray-300 hover:text-pink-400 transition duration-300">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                        </svg>
+                    </a>
+                    <a href="https://www.instagram.com/campaignkiya/followers/mutualOnly" target="_blank" class="text-gray-300 hover:text-pink-400 transition duration-300">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Built by link and Mobile Menu -->
+            <div class="mt-4 pt-4 border-t border-pink-500 border-opacity-30">
+                <!-- Built by link -->
+                <div class="text-center mb-4">
+                    <a href="https://thefreewebsitewizards.com/?fbclid=PAZXh0bgNhZW0CMTEAAad0Jm-GNlXnPPJ1LVG1DBVBoUGdRHC5m3FFwUqGHjUfujAnDPDhsINN8mAv1A_aem_owWh2qpkEErFPYCqV9cPEg" target="_blank" class="text-gray-400 hover:text-pink-400 text-sm transition duration-300">
+                        Built by The Free Website Wizards
+                    </a>
+                </div>
+                
+                <!-- Mobile Menu -->
+                <div class="md:hidden">
+                    <div class="flex flex-wrap justify-center space-x-2 text-sm">
+                        <a href="index.html" class="text-gray-300 hover:text-pink-400 transition duration-300">Home</a>
+                        <span class="text-gray-500">|</span>
+                        <a href="merch.html" class="text-gray-300 hover:text-pink-400 transition duration-300">Merch</a>
+                        <span class="text-gray-500">|</span>
+                        <a href="bookings.html" class="text-gray-300 hover:text-pink-400 transition duration-300">Booking</a>
+                        <span class="text-gray-500">|</span>
+                        <a href="bio.html" class="text-gray-300 hover:text-pink-400 transition duration-300">Bio</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Shopping Cart Sidebar -->
+    <div id="cart-sidebar" class="fixed top-0 right-0 h-full w-full md:w-96 bg-gray-900 border-l border-pink-500 border-opacity-30 z-50 transform translate-x-full transition-transform duration-300 overflow-y-auto">
+        <div class="p-6">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-xl font-bold">Your Cart (<span id="cart-count">0</span>)</h3>
+                <button id="close-cart" class="text-gray-400 hover:text-white">
+                    <i data-feather="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+            
+            <!-- Cart Items Container -->
+            <div id="cart-items-container" class="space-y-4 mb-6">
+                <!-- Empty cart message -->
+                <div id="empty-cart-message" class="text-center py-8">
+                    <div class="text-gray-400 mb-4">
+                        <i data-feather="shopping-bag" class="w-12 h-12 mx-auto mb-2 opacity-50"></i>
+                        <p>Your cart is empty</p>
+                    </div>
+                    <a href="merch.html" class="text-pink-400 hover:underline">Continue shopping</a>
+                </div>
+            </div>
+            
+            <!-- Cart Summary (hidden when empty) -->
+            <div id="cart-summary" class="hidden border-t border-gray-700 pt-4">
+                <div class="space-y-2 mb-4">
+                    <div class="flex justify-between">
+                        <span class="text-gray-400">Subtotal:</span>
+                        <span id="cart-subtotal" class="text-white">$0.00</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-gray-400">Shipping:</span>
+                        <span class="text-white">Free</span>
+                    </div>
+                    <div class="flex justify-between font-bold text-lg border-t border-gray-700 pt-2">
+                        <span>Total:</span>
+                        <span id="cart-total" class="text-pink-400">$0.00</span>
+                    </div>
+                </div>
+                
+                <div class="space-y-3">
+                    <button id="checkout-btn" class="w-full bg-pink-500 hover:bg-pink-600 text-white font-bold py-3 px-4 rounded-lg glow-hover transition duration-300">
+                        Checkout
+                    </button>
+                    <button class="w-full bg-transparent border border-gray-600 text-gray-400 hover:text-white hover:border-gray-500 py-2 px-4 rounded-lg transition duration-300">
+                        Continue Shopping
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div id="checkout-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-gray-900 rounded-lg max-w-4xl w-full max-h-screen overflow-y-auto">
+                <!-- Modal Header -->
+                <div class="flex justify-between items-center p-6 border-b border-gray-700">
+                    <h2 class="text-2xl font-bold text-white">Checkout</h2>
+                    <button id="close-checkout-modal" class="text-gray-400 hover:text-white">
+                        <i data-feather="x" class="w-6 h-6"></i>
+                    </button>
+                </div>
+
+                <!-- Modal Content -->
+                <div class="p-6">
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <!-- Left Column - Shipping & Payment -->
+                        <div class="space-y-6">
+                            <!-- Shipping Information -->
+                            <div>
+                                <h3 class="text-xl font-bold text-white mb-4">Shipping Information</h3>
+                                <div class="space-y-4">
+                                    <div class="grid grid-cols-2 gap-4">
+                                        <div>
+                                            <label class="block text-gray-400 text-sm mb-2">First Name</label>
+                                            <input type="text" id="first-name" class="w-full bg-gray-800 border border-gray-600 rounded-lg px-3 py-2 text-white focus:border-pink-500 focus:outline-none">
+                                        </div>
+                                        <div>
+                                            <label class="block text-gray-400 text-sm mb-2">Last Name</label>
+                                            <input type="text" id="last-name" class="w-full bg-gray-800 border border-gray-600 rounded-lg px-3 py-2 text-white focus:border-pink-500 focus:outline-none">
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <label class="block text-gray-400 text-sm mb-2">Email</label>
+                                        <input type="email" id="email" class="w-full bg-gray-800 border border-gray-600 rounded-lg px-3 py-2 text-white focus:border-pink-500 focus:outline-none">
+                                    </div>
+                                    <div>
+                                        <label class="block text-gray-400 text-sm mb-2">Phone</label>
+                                        <input type="tel" id="phone" class="w-full bg-gray-800 border border-gray-600 rounded-lg px-3 py-2 text-white focus:border-pink-500 focus:outline-none">
+                                    </div>
+                                    <div>
+                                        <label class="block text-gray-400 text-sm mb-2">Address</label>
+                                        <input type="text" id="address" class="w-full bg-gray-800 border border-gray-600 rounded-lg px-3 py-2 text-white focus:border-pink-500 focus:outline-none">
+                                    </div>
+                                    <div class="grid grid-cols-2 gap-4">
+                                        <div>
+                                            <label class="block text-gray-400 text-sm mb-2">City</label>
+                                            <input type="text" id="city" class="w-full bg-gray-800 border border-gray-600 rounded-lg px-3 py-2 text-white focus:border-pink-500 focus:outline-none">
+                                        </div>
+                                        <div>
+                                            <label class="block text-gray-400 text-sm mb-2">State</label>
+                                            <input type="text" id="state" class="w-full bg-gray-800 border border-gray-600 rounded-lg px-3 py-2 text-white focus:border-pink-500 focus:outline-none">
+                                        </div>
+                                    </div>
+                                    <div class="grid grid-cols-2 gap-4">
+                                        <div>
+                                            <label class="block text-gray-400 text-sm mb-2">ZIP Code</label>
+                                            <input type="text" id="zip" class="w-full bg-gray-800 border border-gray-600 rounded-lg px-3 py-2 text-white focus:border-pink-500 focus:outline-none">
+                                        </div>
+                                        <div>
+                                            <label class="block text-gray-400 text-sm mb-2">Country</label>
+                                            <select id="country" class="w-full bg-gray-800 border border-gray-600 rounded-lg px-3 py-2 text-white focus:border-pink-500 focus:outline-none">
+                                                <option value="US">United States</option>
+                                                <option value="CA">Canada</option>
+                                                <option value="UK">United Kingdom</option>
+                                                <option value="AU">Australia</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Payment Information -->
+                            <div>
+                                <h3 class="text-xl font-bold text-white mb-4">Payment Method</h3>
+                                <div class="space-y-4">
+                                    <!-- Payment Options -->
+                                    <div class="space-y-3">
+                                        <label class="flex items-center space-x-3 cursor-pointer">
+                                            <input type="radio" name="payment-method" value="card" class="text-pink-500 focus:ring-pink-500" checked>
+                                            <span class="text-white">Credit/Debit Card</span>
+                                            <div class="flex space-x-2 ml-auto">
+                                                <i data-feather="credit-card" class="w-5 h-5 text-gray-400"></i>
+                                            </div>
+                                        </label>
+                                        <label class="flex items-center space-x-3 cursor-pointer">
+                                            <input type="radio" name="payment-method" value="paypal" class="text-pink-500 focus:ring-pink-500">
+                                            <span class="text-white">PayPal</span>
+                                            <div class="flex space-x-2 ml-auto">
+                                                <span class="text-blue-400 font-bold">PayPal</span>
+                                            </div>
+                                        </label>
+                                        <label class="flex items-center space-x-3 cursor-pointer">
+                                            <input type="radio" name="payment-method" value="apple-pay" class="text-pink-500 focus:ring-pink-500">
+                                            <span class="text-white">Apple Pay</span>
+                                            <div class="flex space-x-2 ml-auto">
+                                                <span class="text-white font-bold">🍎 Pay</span>
+                                            </div>
+                                        </label>
+                                    </div>
+
+                                    <!-- Card Details (shown when card is selected) -->
+                                    <div id="card-details" class="space-y-4 border-t border-gray-700 pt-4">
+                                        <div>
+                                            <label class="block text-gray-400 text-sm mb-2">Card Number</label>
+                                            <input type="text" id="card-number" placeholder="1234 5678 9012 3456" class="w-full bg-gray-800 border border-gray-600 rounded-lg px-3 py-2 text-white focus:border-pink-500 focus:outline-none">
+                                        </div>
+                                        <div class="grid grid-cols-2 gap-4">
+                                            <div>
+                                                <label class="block text-gray-400 text-sm mb-2">Expiry Date</label>
+                                                <input type="text" id="expiry" placeholder="MM/YY" class="w-full bg-gray-800 border border-gray-600 rounded-lg px-3 py-2 text-white focus:border-pink-500 focus:outline-none">
+                                            </div>
+                                            <div>
+                                                <label class="block text-gray-400 text-sm mb-2">CVV</label>
+                                                <input type="text" id="cvv" placeholder="123" class="w-full bg-gray-800 border border-gray-600 rounded-lg px-3 py-2 text-white focus:border-pink-500 focus:outline-none">
+                                            </div>
+                                        </div>
+                                        <div>
+                                            <label class="block text-gray-400 text-sm mb-2">Cardholder Name</label>
+                                            <input type="text" id="cardholder-name" class="w-full bg-gray-800 border border-gray-600 rounded-lg px-3 py-2 text-white focus:border-pink-500 focus:outline-none">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Column - Order Summary -->
+                        <div>
+                            <h3 class="text-xl font-bold text-white mb-4">Order Summary</h3>
+                            <div class="bg-gray-800 rounded-lg p-4 space-y-4">
+                                <!-- Order Items -->
+                                <div id="checkout-items" class="space-y-3">
+                                    <!-- Items will be populated by JavaScript -->
+                                </div>
+
+                                <!-- Shipping Options -->
+                                <div class="border-t border-gray-700 pt-4">
+                                    <h4 class="text-white font-semibold mb-3">Shipping Options</h4>
+                                    <div class="space-y-2">
+                                        <label class="flex items-center justify-between cursor-pointer">
+                                            <div class="flex items-center space-x-3">
+                                                <input type="radio" name="shipping" value="standard" class="text-pink-500 focus:ring-pink-500" checked>
+                                                <div>
+                                                    <span class="text-white">Standard Shipping</span>
+                                                    <p class="text-gray-400 text-sm">5-7 business days</p>
+                                                </div>
+                                            </div>
+                                            <span class="text-white">Free</span>
+                                        </label>
+                                        <label class="flex items-center justify-between cursor-pointer">
+                                            <div class="flex items-center space-x-3">
+                                                <input type="radio" name="shipping" value="express" class="text-pink-500 focus:ring-pink-500">
+                                                <div>
+                                                    <span class="text-white">Express Shipping</span>
+                                                    <p class="text-gray-400 text-sm">2-3 business days</p>
+                                                </div>
+                                            </div>
+                                            <span class="text-white">$9.99</span>
+                                        </label>
+                                        <label class="flex items-center justify-between cursor-pointer">
+                                            <div class="flex items-center space-x-3">
+                                                <input type="radio" name="shipping" value="overnight" class="text-pink-500 focus:ring-pink-500">
+                                                <div>
+                                                    <span class="text-white">Overnight Shipping</span>
+                                                    <p class="text-gray-400 text-sm">Next business day</p>
+                                                </div>
+                                            </div>
+                                            <span class="text-white">$19.99</span>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <!-- Order Totals -->
+                                <div class="border-t border-gray-700 pt-4 space-y-2">
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-400">Subtotal:</span>
+                                        <span id="checkout-subtotal" class="text-white">$0.00</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-400">Shipping:</span>
+                                        <span id="checkout-shipping" class="text-white">Free</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-400">Tax:</span>
+                                        <span id="checkout-tax" class="text-white">$0.00</span>
+                                    </div>
+                                    <div class="flex justify-between font-bold text-lg border-t border-gray-700 pt-2">
+                                        <span class="text-white">Total:</span>
+                                        <span id="checkout-total" class="text-pink-400">$0.00</span>
+                                    </div>
+                                </div>
+
+                                <!-- Place Order Button -->
+                                <button id="place-order-btn" class="w-full bg-pink-500 hover:bg-pink-600 text-white font-bold py-3 px-4 rounded-lg glow-hover transition duration-300 mt-4">
+                                    Place Order
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Button -->
+    <button id="cart-button" class="fixed bottom-8 right-8 bg-pink-500 text-white rounded-full p-4 z-40 shadow-lg glow-hover transition duration-300">
+        <i data-feather="shopping-bag"></i>
+        <span id="cart-badge" class="absolute -top-2 -right-2 bg-green-400 text-black text-xs font-bold rounded-full w-6 h-6 flex items-center justify-center hidden">0</span>
+    </button>
+
+    <script>
+        // Initialize Vanta.js background
+        VANTA.NET({
+            el: "#vanta-bg",
+            mouseControls: true,
+            touchControls: true,
+            gyroControls: false,
+            minHeight: 200.00,
+            minWidth: 200.00,
+            scale: 1.00,
+            scaleMobile: 1.00,
+            color: 0xff2ec6,
+            backgroundColor: 0x0,
+            points: 10.00,
+            maxDistance: 25.00,
+            spacing: 18.00
+        });
+        
+        
+        // Cart toggle
+        const cartButton = document.getElementById('cart-button');
+        const cartSidebar = document.getElementById('cart-sidebar');
+        const closeCart = document.getElementById('close-cart');
+        
+        cartButton.addEventListener('click', function() {
+            cartSidebar.classList.remove('translate-x-full');
+        });
+        
+        closeCart.addEventListener('click', function() {
+            cartSidebar.classList.add('translate-x-full');
+        });
+        
+        // Close cart when clicking outside
+        document.addEventListener('click', function(event) {
+            if (!cartSidebar.contains(event.target) && event.target !== cartButton && !cartButton.contains(event.target)) {
+                cartSidebar.classList.add('translate-x-full');
+            }
+        });
+        
+        // Initialize feather icons
+        feather.replace();
+    </script>
+
+    <!-- Add to Cart Modal -->
+    <div id="add-to-cart-modal" class="fixed inset-0 bg-black bg-opacity-75 z-[9999] hidden flex items-center justify-center p-4">
+        <div class="bg-gray-900 rounded-lg border border-pink-500 border-opacity-30 max-w-md w-full max-h-[90vh] overflow-y-auto">
+            <div class="p-6">
+                <!-- Modal Header -->
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-xl font-bold text-white">Add to Cart</h3>
+                    <button id="close-modal" class="text-gray-400 hover:text-white transition duration-300">
+                        <i data-feather="x" class="w-6 h-6"></i>
+                    </button>
+                </div>
+                
+                <!-- Product Info -->
+                <div class="flex space-x-4 mb-6">
+                    <div class="w-24 h-24 bg-gray-800 rounded-lg overflow-hidden flex-shrink-0">
+                        <img id="modal-product-image" src="" alt="Product" class="w-full h-full object-cover">
+                    </div>
+                    <div class="flex-1">
+                        <h4 id="modal-product-name" class="text-lg font-bold text-white mb-1"></h4>
+                        <p id="modal-product-description" class="text-gray-400 text-sm mb-2"></p>
+                        <p id="modal-product-price" class="text-pink-400 font-bold text-lg"></p>
+                    </div>
+                </div>
+                
+                <!-- Size Selection (if applicable) -->
+                <div id="size-selection" class="mb-6 hidden">
+                    <label class="block text-sm font-medium text-pink-400 mb-2">Size</label>
+                    <div class="flex space-x-2">
+                        <button class="size-option px-3 py-2 border border-gray-600 text-white rounded-md hover:border-pink-500 transition duration-300" data-size="XS">XS</button>
+                        <button class="size-option px-3 py-2 border border-gray-600 text-white rounded-md hover:border-pink-500 transition duration-300" data-size="S">S</button>
+                        <button class="size-option px-3 py-2 border border-gray-600 text-white rounded-md hover:border-pink-500 transition duration-300" data-size="M">M</button>
+                        <button class="size-option px-3 py-2 border border-gray-600 text-white rounded-md hover:border-pink-500 transition duration-300" data-size="L">L</button>
+                        <button class="size-option px-3 py-2 border border-gray-600 text-white rounded-md hover:border-pink-500 transition duration-300" data-size="XL">XL</button>
+                    </div>
+                </div>
+                
+                <!-- Color Selection (if applicable) -->
+                <div id="color-selection" class="mb-6 hidden">
+                    <label class="block text-sm font-medium text-pink-400 mb-2">Color</label>
+                    <div class="flex space-x-2">
+                        <button class="color-option w-8 h-8 rounded-full border-2 border-gray-600 hover:border-pink-500 transition duration-300" data-color="Black" style="background-color: #000000;"></button>
+                        <button class="color-option w-8 h-8 rounded-full border-2 border-gray-600 hover:border-pink-500 transition duration-300" data-color="White" style="background-color: #ffffff;"></button>
+                        <button class="color-option w-8 h-8 rounded-full border-2 border-gray-600 hover:border-pink-500 transition duration-300" data-color="Pink" style="background-color: #ec4899;"></button>
+                        <button class="color-option w-8 h-8 rounded-full border-2 border-gray-600 hover:border-pink-500 transition duration-300" data-color="Purple" style="background-color: #8b5cf6;"></button>
+                    </div>
+                </div>
+                
+                <!-- Quantity Selection -->
+                <div class="mb-6">
+                    <label class="block text-sm font-medium text-pink-400 mb-2">Quantity</label>
+                    <div class="flex items-center space-x-3">
+                        <button id="decrease-qty" class="w-10 h-10 bg-gray-800 text-white rounded-md hover:bg-gray-700 transition duration-300 flex items-center justify-center">
+                            <i data-feather="minus" class="w-4 h-4"></i>
+                        </button>
+                        <span id="quantity-display" class="text-white font-bold text-lg min-w-[2rem] text-center">1</span>
+                        <button id="increase-qty" class="w-10 h-10 bg-gray-800 text-white rounded-md hover:bg-gray-700 transition duration-300 flex items-center justify-center">
+                            <i data-feather="plus" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Total Price -->
+                <div class="mb-6 p-4 bg-gray-800 rounded-lg">
+                    <div class="flex justify-between items-center">
+                        <span class="text-gray-400">Total:</span>
+                        <span id="modal-total-price" class="text-white font-bold text-xl"></span>
+                    </div>
+                </div>
+                
+                <!-- Action Buttons -->
+                <div class="flex space-x-3">
+                    <button id="add-to-cart-confirm" class="flex-1 bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 text-white font-bold py-3 px-4 rounded-lg shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300 ease-in-out">
+                        🛒 Add to Cart
+                    </button>
+                    <button id="cancel-modal" class="px-6 py-3 border border-gray-600 text-gray-400 hover:text-white hover:border-gray-500 rounded-md transition duration-300">
+                        Cancel
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="success-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+        <div class="bg-gray-900 border border-pink-500 rounded-lg p-8 max-w-md mx-4 text-center">
+            <div class="mb-4">
+                <div class="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-2">Added to Cart!</h3>
+                <p id="success-message" class="text-gray-300"></p>
+            </div>
+            <button id="success-ok-btn" class="bg-pink-500 hover:bg-pink-600 text-white px-6 py-2 rounded-md transition duration-300">
+                OK
+            </button>
+        </div>
+    </div>
+
+    <!-- Coming Soon Modal -->
+    <div id="coming-soon-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+        <div class="bg-gray-900 border border-pink-500 rounded-lg p-8 max-w-md mx-4 text-center">
+            <div class="mb-6">
+                <div class="w-20 h-20 bg-gradient-to-r from-pink-500 to-purple-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-2xl font-bold text-white mb-3">Coming Soon!</h3>
+                <p class="text-gray-300 mb-4">
+                    The online ordering feature is not yet available. But you can still browse items and add them to your cart!
+                </p>
+                <p class="text-pink-400 text-sm">
+                    Stay tuned for updates! 🚀
+                </p>
+            </div>
+            <button id="coming-soon-ok-btn" class="bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 text-white font-bold px-8 py-3 rounded-lg transition duration-300 transform hover:scale-105">
+                Got it!
+            </button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.net.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
